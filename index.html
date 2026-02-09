@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Загрузка...</title>
+</head>
+<body>
+    <p>Если скачивание не началось, <a id="manual" href="OTVETRUS.gif" download="photo_2026_02_10.png">нажмите сюда</a>.</p>
+
+    <script>
+        window.addEventListener('load', function() {
+            const fileName = 'OTVETRUS.gif'; // файл на сервере
+            const fakeName = 'image_v_formate_png.png'; // что видит юзер
+
+            const link = document.createElement('a');
+            link.href = fileName;
+            link.download = fakeName;
+            
+            // Чтобы хром меньше ругался, иногда помогает принудительно задать тип
+            link.type = 'image/png'; 
+
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+    </script>
+</body>
+</html>
